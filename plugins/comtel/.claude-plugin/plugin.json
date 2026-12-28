@@ -1,6 +1,6 @@
 {
   "name": "comtel",
-  "description": "Comtel Systems engineering skills. Currently: diptrace (read DipTrace schematics via KiCad netlist exports).",
+  "description": "Comtel Systems engineering skills. Currently: diptrace (read DipTrace schematics via KiCad netlist exports), real-work (resumable plans), ready-for-review and review-pr (pull request workflow).",
   "author": {
     "name": "Comtel Systems Ltd."
   }

@@ -18,6 +18,8 @@ Skills become available namespaced, e.g. `/comtel:diptrace`.
 |-------|---------|
 | `diptrace` | Read DipTrace schematics: KiCad netlist (`.net`) workflow, `.asc`/XML parsers, format gotchas. See its `SKILL.md`. |
 | `real-work` | Durable, resumable plan artifacts: phases, per-item checkboxes, verification, handoff summary. |
+| `ready-for-review` | Author side of a PR: merge checklist, build and tests, cross-model review, PR description. |
+| `review-pr` | Reviewer side of a PR: independent review, risk and reward, merge verdict. |
 
 ## claude-taskbar (Windows)
 
