@@ -43,8 +43,17 @@ draft means it is not.** Find and fix problems here, before the reviewer sees th
 
    Any of these may be missing. With no merge checklist, use the generic steps
    here and say so in the PR. The repo's guidance overrides this skill's defaults.
-6. Find out whether the branch already has an open PR: use a signed-in tool for the
-   host if there is one, otherwise ask. If it has one, follow
+6. Find out whether the branch already has an open PR. For Bitbucket Cloud on Windows,
+   run the `list` action of `bitbucket-pr.ps1`, which is in the `review-pr` skill's
+   folder next to this one:
+
+   ```powershell
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File "<this skill's folder>\..\review-pr\bitbucket-pr.ps1" list
+   ```
+
+   If it prints `NOT_CONFIGURED`, or the host is different, use another signed-in tool
+   for the host, otherwise ask. Never ask for a token in the conversation or read the
+   stored one. If the branch has an open PR, follow
    [Updating an open PR](#updating-an-open-pr).
 
 ## 2. Is it still needed?
@@ -162,11 +171,20 @@ data or live links in the description.
 1. Show the author the source and target branches, title, description, and draft or
    ready state. Check the target against the rule on `master` and `main` again.
 2. Give them the push command, `git push -u origin HEAD`, and wait until it is done.
-3. Identify the host from `git remote get-url origin`. If a CLI or connected tool
-   for that host is signed in, use it to open the PR once the author says yes. Pass
-   the description as a file, not an inline string. Never search for credentials.
-4. Otherwise the author creates it from a link. Write the description to a UTF-8 file
-   in the scratchpad or temp folder, never the repo, and copy it to the clipboard. On
+   Then fetch, and check that `origin/<branch>` is the commit you reviewed.
+3. Write the description to a UTF-8 file in the scratchpad or temp folder, never the
+   repo. Once the author says yes to what step 1 showed, create the PR. For Bitbucket
+   Cloud on Windows, use the same script as in step 1.6:
+
+   ```powershell
+   ... bitbucket-pr.ps1 create -Source '<branch>' -Target '<target>' -Title '<title>' -BodyFile '<file>' [-Draft]
+   ```
+
+   Check that the `draft` and `target` it returns are right, and pass on a
+   `NO_REVIEWERS` message with the reviewer named in the checklist. For another host,
+   use a signed-in CLI or connected tool. Never search for credentials.
+4. If that is not set up or fails, say why, check with `list` that no PR was created,
+   and let the author create it from a link. Copy the description to the clipboard. On
    Windows use PowerShell, because `clip.exe` garbles non-ASCII text:
 
    ```powershell
@@ -192,8 +210,12 @@ Finish with the branch, commit, PR link if known, risk, and anything left open.
 - For step 5, review only the changes since the commit on the PR's `Reviewed by`
   line, leaving out what came in from the target. If that commit is missing or is no
   longer in the branch, review the whole diff.
-- Check the reviewer's comments, if you can read them or the author pastes them, and
-  say how each was handled.
-- Update the title and any description section that is no longer true, including
+- Check the reviewer's comments, with the script's `comments -Id <n>` action or pasted
+  by the author, and say how each was handled.
+- Start from the PR's current description (`get -Id <n>`), which someone may have
+  edited. Change the title and any section that is no longer true, including
   `Reviewed by`.
 - Move a draft to ready once step 6 no longer requires a draft.
+- Show the author the changes, wait for the push, then apply them with
+  `update -Id <n> [-Title '<title>'] [-BodyFile '<file>'] [-Ready | -Draft]`, or give
+  them the text to paste.
