@@ -19,13 +19,29 @@ The user decides and does the merge.
 
 ## 1. Find the work
 
-1. Run `git fetch origin`.
-2. Resolve the argument to a branch. For a PR number or link, use a signed-in tool
-   for the host if there is one. Otherwise ask for the branch name, and for the
-   description if the user wants it considered. Never search for credentials. With no
-   argument, list recently updated remote branches not yet merged and ask which one.
+1. Run `git fetch origin`. If it fails, stop and say so; do not review old refs.
+2. Resolve the argument to a branch. For Bitbucket Cloud on Windows, use
+   `bitbucket-pr.ps1` from this skill's folder, run from inside the repo:
+
+   ```powershell
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File "<skill folder>\bitbucket-pr.ps1" list
+   ```
+
+   Its actions are `list` (open PRs), `get -Id <n>`, `comments -Id <n>`, and
+   `comment -Id <n> -BodyFile <file>`. With no argument from the user, list the open
+   PRs and ask which one. For a branch, look for its PR in the list.
+
+   If it prints `NOT_CONFIGURED`, or the host is different, use another signed-in tool
+   for the host. With none, ask for the branch name, and for the description if the
+   user wants it considered. Never ask for a token in the conversation, read the
+   stored one, or search for credentials.
 3. Pick the target: the PR's own, else `develop` if `origin/develop` exists, else
-   the remote's default branch.
+   the remote's default branch. If you cannot see the PR's target, ask the user to
+   confirm it.
+
+   If the PR targets `master` or `main` while `develop` exists, the verdict is
+   **Don't merge**, whatever the code looks like. Lead with that, say to change the
+   PR's destination to `develop`, and review against `develop`.
 4. Read the guidance **from the target**, so an old branch cannot supply stale
    rules and a PR cannot loosen its own:
 
@@ -106,4 +122,6 @@ The ref is local and a normal push does not send it:
 git update-ref refs/reviews/<branch> <commit>
 ```
 
-Offer to draft a message to the author with the fixes needed, ready to paste into the PR.
+Offer to draft a comment to the author with the fixes needed. Show the full text. Post
+it with the `comment` action only after the user says yes to that text; otherwise it is
+ready for them to paste.

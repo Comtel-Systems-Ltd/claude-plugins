@@ -14,6 +14,9 @@ draft means it is not.** Find and fix problems here, before the reviewer sees th
 - Never merge the PR, turn on auto-merge, rebase, or force-push. Branches are shared.
 - Never push. Give the author the command and wait. If the repo's instructions and
   the author both allow Claude to push, you may.
+- When the remote has a `develop` branch, never prepare, link to or open a PR into
+  `master` or `main`, even if asked. Releases and hotfixes reach those through the
+  repo's release process. Say so and stop.
 - Follow the repo's commit rules. If they say nothing, show the message and wait
   for a yes before each commit.
 - Report failures as they are. Never describe a check that did not run as passed.
@@ -22,10 +25,13 @@ draft means it is not.** Find and fix problems here, before the reviewer sees th
 
 1. Run `git status`. If there are uncommitted changes, ask the author what to do
    with them. Never stash or discard them yourself.
-2. Run `git fetch origin`.
+2. Run `git fetch origin`. If it fails, stop and help the author fix it (usually a
+   sign-in problem). Do not continue on old local refs: the checklist, the conflict
+   check and the review would all be against an outdated target.
 3. Pick the target branch: the one the author names, else `develop` if
    `origin/develop` exists, else the remote's default branch. Written `<target>` below.
-4. If the current branch is the target, stop and ask which branch holds the work.
+4. Stop if the current branch is the target, `master`, `main`, `release/*` or
+   `hotfix/*`, and ask which branch holds the work.
 5. Read the guidance **from the target, not from the checked-out branch**, which
    may be old:
 
@@ -153,19 +159,30 @@ data or live links in the description.
 
 ## 8. Open the PR
 
-1. Show the author the title, description, and draft or ready state.
+1. Show the author the source and target branches, title, description, and draft or
+   ready state. Check the target against the rule on `master` and `main` again.
 2. Give them the push command, `git push -u origin HEAD`, and wait until it is done.
 3. Identify the host from `git remote get-url origin`. If a CLI or connected tool
    for that host is signed in, use it to open the PR once the author says yes. Pass
    the description as a file, not an inline string. Never search for credentials.
-4. Otherwise write the description to a file in the scratchpad or temp folder,
-   never the repo, and offer to copy it to the clipboard. Then give the author the
-   link for creating the PR. For Bitbucket Cloud, with the branch name URL-encoded:
+4. Otherwise the author creates it from a link. Write the description to a UTF-8 file
+   in the scratchpad or temp folder, never the repo, and copy it to the clipboard. On
+   Windows use PowerShell, because `clip.exe` garbles non-ASCII text:
 
-   `https://bitbucket.org/<workspace>/<repo>/pull-requests/new?source=<branch>&dest=<target>`
+   ```powershell
+   Get-Content -Raw -Encoding UTF8 '<file>' | Set-Clipboard
+   ```
 
-   Tell them to confirm the target branch, add the reviewer named in the checklist,
-   and tick the draft option if step 6 calls for it.
+   Then give the author, in this order:
+
+   - The link. For Bitbucket Cloud, with branch names URL-encoded. It fills in only
+     the branches; Bitbucket ignores a title or description in the link.
+
+     `https://bitbucket.org/<workspace>/<repo>/pull-requests/new?source=<branch>&dest=<target>`
+   - The title on its own line, to copy.
+   - What to do: paste the description from the clipboard, confirm the target is
+     `<target>`, add the reviewer named in the checklist if not already there, and
+     tick the draft option if step 6 calls for it.
 
 Finish with the branch, commit, PR link if known, risk, and anything left open.
 
