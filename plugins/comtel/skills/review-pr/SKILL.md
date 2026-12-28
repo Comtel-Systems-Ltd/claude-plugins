@@ -31,7 +31,8 @@ The user decides and does the merge.
    `comment -Id <n> -BodyFile <file>`. With no argument from the user, list the open
    PRs and ask which one. For a branch, look for its PR in the list.
 
-   If it prints `NOT_CONFIGURED`, or the host is different, use another signed-in tool
+   If it prints `NOT_CONFIGURED`, mention `/comtel:setup-pr` once and carry on without
+   it. In that case, or if the host is different, use another signed-in tool
    for the host. With none, ask for the branch name, and for the description if the
    user wants it considered. Never ask for a token in the conversation, read the
    stored one, or search for credentials.

@@ -51,7 +51,8 @@ draft means it is not.** Find and fix problems here, before the reviewer sees th
    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "<this skill's folder>\..\review-pr\bitbucket-pr.ps1" list
    ```
 
-   If it prints `NOT_CONFIGURED`, or the host is different, use another signed-in tool
+   If it prints `NOT_CONFIGURED`, mention `/comtel:setup-pr` once and carry on without
+   it. In that case, or if the host is different, use another signed-in tool
    for the host, otherwise ask. Never ask for a token in the conversation or read the
    stored one. If the branch has an open PR, follow
    [Updating an open PR](#updating-an-open-pr).

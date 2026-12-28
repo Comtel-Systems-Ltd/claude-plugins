@@ -44,7 +44,7 @@ if ($Action -eq 'setup') {
 }
 
 if (-not (Test-Path $credentialPath)) {
-    Write-Output 'NOT_CONFIGURED: no Bitbucket token is stored. The user can run this script with "setup" in their own terminal.'
+    Write-Output 'NOT_CONFIGURED: no Bitbucket token is stored. The user can run /comtel:setup-pr to set one up.'
     exit 2
 }
 if ($Action -notin 'list', 'create' -and $Id -le 0) {

@@ -20,6 +20,7 @@ Skills become available namespaced, e.g. `/comtel:diptrace`.
 | `real-work` | Durable, resumable plan artifacts: phases, per-item checkboxes, verification, handoff summary. |
 | `ready-for-review` | Author side of a PR: merge checklist, build and tests, cross-model review, PR description. |
 | `review-pr` | Reviewer side of a PR: independent review, risk and reward, merge verdict. |
+| `setup-pr` | One-time guided setup of the Bitbucket token the two PR skills use. |
 
 ## claude-taskbar (Windows)
 
