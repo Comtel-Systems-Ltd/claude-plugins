@@ -178,6 +178,13 @@ data or live links in the description.
    ready state. Check the target against the rule on `master` and `main` again.
 2. Give them the push command, `git push -u origin HEAD`, and wait until it is done.
    Then fetch, and check that `origin/<branch>` is the commit you reviewed.
+
+   Before using the script to create or update a PR, run exactly
+   `echo comtel-pr-merge-guard-check` with the Bash tool. A block saying
+   `PR_MERGE_GUARD_ACTIVE` is the good result. If the text is printed instead, the
+   plugin's merge guard is missing: tell the author to run
+   `/plugin marketplace update comtel-systems` and restart Claude Code. Until they have,
+   do not use the script to create or update; use the link in item 4.
 3. Write the description to a UTF-8 file in the scratchpad or temp folder, never the
    repo. Once the author says yes to what step 1 showed, create the PR. For Bitbucket
    Cloud on Windows, use the same script as in step 1.6:

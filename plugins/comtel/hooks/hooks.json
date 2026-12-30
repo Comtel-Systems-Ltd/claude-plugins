@@ -1,0 +1,27 @@
+{
+  "description": "Stops Claude from merging or approving Bitbucket pull requests. A person does that.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/block-pr-merge.sh\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*(merge|approve)Bitbucket.*PullRequest.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/block-pr-merge.sh\" mcp",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

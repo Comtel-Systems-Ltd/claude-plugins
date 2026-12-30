@@ -21,7 +21,22 @@ skill's folder. Work out its full path once and use it below.
 
 ## Steps
 
-1. **Existing setup.** From inside a Bitbucket repo, run the read-only check:
+1. **Merge guard.** The plugin has a hook that stops Claude from merging or approving
+   Bitbucket pull requests. Check that it is loaded by running exactly this with the
+   Bash tool:
+
+   ```bash
+   echo comtel-pr-merge-guard-check
+   ```
+
+   - Blocked with `PR_MERGE_GUARD_ACTIVE`: it works. Go on.
+   - The text is printed: the guard is **not** loaded. Do not go on, because the token
+     in step 4 may be able to merge. Have the user run
+     `/plugin marketplace update comtel-systems`, restart Claude Code, and run
+     `/comtel:setup-pr` again. If it is still not loaded, check that Git Bash is
+     installed and that hooks are not disabled (`disableAllHooks`) in their settings.
+
+2. **Existing setup.** From inside a Bitbucket repo, run the read-only check:
 
    ```powershell
    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "<full path>\bitbucket-pr.ps1" list
@@ -29,10 +44,10 @@ skill's folder. Work out its full path once and use it below.
 
    If it works, say so and ask whether they want to replace the token. If not, stop.
 
-2. **Git access.** Run `git fetch origin`. If it fails, help fix it before going on.
+3. **Git access.** Run `git fetch origin`. If it fails, help fix it before going on.
    The other skills stop when fetch fails.
 
-3. **Create the token** at https://id.atlassian.com/manage-profile/security/api-tokens
+4. **Create the token** at https://id.atlassian.com/manage-profile/security/api-tokens
 
    - Choose **Create API token with scopes**, then **Bitbucket** as the app. Access
      tokens made in repository or workspace settings will not work for creating PRs.
@@ -47,9 +62,9 @@ skill's folder. Work out its full path once and use it below.
      their account can merge, so review only is the better choice for someone who
      rarely opens PRs. Without it, `ready-for-review` gives them a link to paste into.
    - Set an expiry date and suggest a calendar reminder.
-   - The token is shown only once. Keep the page open until step 5 passes.
+   - The token is shown only once. Keep the page open until step 6 passes.
 
-4. **Store it.** Give the exact command, with the full path filled in, to run in a
+5. **Store it.** Give the exact command, with the full path filled in, to run in a
    separate PowerShell window:
 
    ```powershell
@@ -60,13 +75,13 @@ skill's folder. Work out its full path once and use it below.
    email and must not be left blank, then for the token at a hidden prompt. It
    replaces any token stored before, encrypted for their Windows user.
 
-5. **Test it.** When they say it is saved, run `list` again.
+6. **Test it.** When they say it is saved, run `list` again.
 
-   - `401`: wrong email or an incomplete token. Repeat step 4.
+   - `401`: wrong email or an incomplete token. Repeat step 5.
    - `403`: a scope is missing. Make a new token.
    - `404`: their account or token cannot see this repository.
 
-6. **Finish.** Summarize what works and that this one token covers every repo they can
+7. **Finish.** Summarize what works and that this one token covers every repo they can
    access in the workspace. Creating a PR stays untested until their first real one.
    Remind them to revoke any token this one replaced. Then explain the use:
    `/comtel:ready-for-review` on a finished branch, `/comtel:review-pr` to review

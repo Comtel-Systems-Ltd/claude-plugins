@@ -24,6 +24,11 @@ The user decides, and does the merge themselves.
 
 ## 1. Find the work
 
+Run exactly `echo comtel-pr-merge-guard-check` with the Bash tool. A block saying
+`PR_MERGE_GUARD_ACTIVE` is the good result. If the text is printed instead, the plugin's
+merge guard is missing: tell the user to run `/plugin marketplace update comtel-systems`
+and restart Claude Code, repeat that at the top of the report, and carry on read only.
+
 1. Run `git fetch origin`. If it fails, stop and say so; do not review old refs.
 2. Resolve the argument to a branch. For Bitbucket Cloud on Windows, use
    `bitbucket-pr.ps1` from this skill's folder, run from inside the repo:

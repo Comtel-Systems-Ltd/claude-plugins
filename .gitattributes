@@ -1,0 +1,2 @@
+# A bash hook with CRLF line endings fails, and Git on Windows adds them by default.
+*.sh text eol=lf

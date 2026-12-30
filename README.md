@@ -22,6 +22,9 @@ Skills become available namespaced, e.g. `/comtel:diptrace`.
 | `review-pr` | Reviewer side of a PR: independent review, risk and reward, merge verdict. |
 | `setup-pr` | One-time guided setup of the Bitbucket token the two PR skills use. |
 
+The plugin also has a hook, `hooks/block-pr-merge.sh`, that stops Claude from merging or
+approving Bitbucket pull requests. It loads with the plugin; there is nothing to install.
+
 ## claude-taskbar (Windows)
 
 Gives the Windows Terminal window hosting a Claude Code session its own taskbar
