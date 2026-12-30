@@ -4,7 +4,8 @@
 .DESCRIPTION
   Reading and commenting need a token with read access to pull requests. Creating and
   updating need write access and a personal API token, so the author is a person.
-  There is deliberately no merge, approve or decline action.
+  There is deliberately no merge, approve or decline action: a person does those in
+  Bitbucket. Do not add one.
 .EXAMPLE
   .\bitbucket-pr.ps1 setup                               # run in your own terminal
   .\bitbucket-pr.ps1 list

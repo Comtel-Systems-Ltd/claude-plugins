@@ -11,7 +11,12 @@ draft means it is not.** Find and fix problems here, before the reviewer sees th
 
 ## Rules
 
-- Never merge the PR, turn on auto-merge, rebase, or force-push. Branches are shared.
+- **A person merges, never Claude.** Do not merge or approve a PR, turn on auto-merge, or
+  merge the branch into its target locally, even if asked and by any route: the host's
+  API, a CLI, a connected tool, a browser or git. If asked, say that a person does this
+  step and give the PR link.
+  Merging the target into the author's branch in step 3 is fine.
+- Never rebase or force-push. Branches are shared.
 - Never push. Give the author the command and wait. If the repo's instructions and
   the author both allow Claude to push, you may.
 - When the remote has a `develop` branch, never prepare, link to or open a PR into
